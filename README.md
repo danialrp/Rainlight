@@ -2,7 +2,7 @@
 
 **An animated Akatsuki desktop for macOS, rendered live with Swift and Metal.** Twelve characters stand above a rain-soaked city under a red moon. The artwork keeps its Blood Moon palette throughout the day. Rain, fog, the water and character reactions animate independently.
 
-[Build and run](#build-and-run) · [Find the controls](#find-the-controls) · [Gallery](#gallery) · [Performance](#performance) · [راهنمای فارسی](docs/README.fa.md)
+[Build and run](#build-and-run) · [Find the controls](#find-the-controls) · [Gallery](#gallery) · [Performance](#performance) · [Development](#development)
 
 ![Blood Moon desktop, with all twelve characters reflected in the rain](docs/images/blood-moon.jpg)
 
