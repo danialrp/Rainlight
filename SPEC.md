@@ -26,6 +26,27 @@ A hover can start after 260 ms on a face. Brief gaps under 240 ms preserve the t
 | Armored Susanoo | Cinematic Events → Itachi · Armored Susanoo | 30 | The shorter armored form can also appear automatically. |
 | Shinra Tensei | Cinematic Events → Pain · Shinra Tensei | 2 | A pressure wave crosses the scene while faces retain their shape. |
 
+## Cast and cue IDs
+
+The rows below follow **Studio → Cast**. Positions count from the left within each row of the artwork. The [Studio list](live/Sources/Studio.swift) uses the same index for the portrait, name and playback controls. The [exporter](live/Sources/Export.swift) adds 10 to that zero-based index for a standard scene and 100 for a secret scene.
+
+| Studio label | Position | Portrait detail | Standard | Secret |
+| --- | --- | --- | ---: | ---: |
+| Itachi | Front 2 | Black hair and red eyes | 10 | 100 |
+| Kisame | Back 2 | Blue skin and gill marks | 11 | 101 |
+| Nagato | Back 3 | Long red hair over one eye | 12 | 102 |
+| Hidan | Front 1 | Swept-back silver hair | 13 | 103 |
+| Pain | Front 3 | Orange spikes and facial piercings | 14 | 104 |
+| Zetsu | Back 6 | Black and white face between green leaves | 15 | 105 |
+| Tobi | Back 5 | Orange spiral mask | 16 | 106 |
+| Sasori | Front 5 | Short red hair | 17 | 107 |
+| Orochimaru | Back 4 | Pale face and long black hair | 18 | 108 |
+| Deidara | Front 6 | Blond hair and a clay bird | 19 | 109 |
+| Kakuzu | Back 1 | Hood and dark face covering | 20 | 110 |
+| Konan | Front 4 | Blue hair and a paper flower | 21 | 111 |
+
+The artwork brings together characters from different points in the story. The [official Akatsuki lineup](https://naruto-official.com/en/news/01_2348) uses the names Itachi Uchiha, Kisame Hoshigaki and Zetsu. Studio displays the masked [Obito Uchiha](https://naruto-official.com/en/anime/naruto2/list/01_788) under his Akatsuki alias [Tobi](https://naruto-official.com/en/news/01_2338). [Pain (Tendo)](https://naruto-official.com/en/news/01_2476) and Nagato have separate controls because both appear in the composition.
+
 ## Rendering and resources
 
 The renderer maps a 1672 × 941 artwork coordinate space to the Metal drawable. The 3840-pixel-wide plate, masks and textures ship with the app. [Render.swift](live/Sources/Render.swift) schedules scene passes. [Resources.swift](live/Sources/Resources.swift) loads the texture assets and assembles the Metal shader library.
@@ -47,6 +68,19 @@ The 6.12 probe on an Apple M1 Pro used one offscreen 3840 × 2160 target. The va
 | Return to default scene | 144,424,960 |
 
 Run the [memory probe](README.md#performance) on the target Mac to reproduce these measurements. The resident crow atlas accounts for 20,480,000 bytes within the initial allocations.
+
+## Published previews and local files
+
+The [README animation](docs/images/rainlight.gif) is a looping 640 × 360 GIF of cue 93. It contains 75 frames at 80 ms each, for a six-second loop. The [gallery script](live/Tools/gallery.sh) regenerates the still images separately. The running app renders from Metal shaders and textures and never reads the GIF.
+
+| Path | Role |
+| --- | --- |
+| `base/`, `live/Assets/`, `live/Sources/` | Artwork, runtime textures, shaders and Swift sources required by the build |
+| `live/Tools/`, `live/check-*`, `live/export-*` | Artwork inputs, checks and export tools |
+| `docs/images/` | Published screenshots, Studio views and the animation |
+| `scratch/` | Regenerable module caches, checks and temporary renders |
+| `live/preview/v612/` | Optional review reel and seek index from `live/export-review.py` |
+| `live/Rainlight.app` | Locally built application. Keep this path in place while the app or its login item uses it. |
 
 ## Settings and privacy
 

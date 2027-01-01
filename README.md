@@ -2,7 +2,7 @@
 
 **An animated Akatsuki desktop for macOS, rendered live with Swift and Metal.** Twelve characters stand above a rain-soaked city under a red moon. The artwork keeps its Blood Moon palette throughout the day. Rain, fog, the water and character reactions animate independently.
 
-[Build and run](#build-and-run) · [Find the controls](#find-the-controls) · [Gallery](#gallery) · [Performance](#performance) · [Development](#development) · [Technical specification](SPEC.md)
+[Build and run](#build-and-run) · [Find the controls](#find-the-controls) · [Cast](#cast) · [Gallery](#gallery) · [Performance](#performance) · [Development](#development) · [Technical specification](SPEC.md)
 
 <p align="center">
   <img src="docs/images/rainlight.gif" width="640" height="360" alt="Rain falls over the Akatsuki as Itachi summons Perfect Susanoo beneath the red moon. Firelight ripples across the water.">
@@ -48,7 +48,20 @@ Rainlight runs as a menu bar app. It draws a click-through window behind the ico
 
 Run `bash live/login.sh enable` after building. Use `bash live/login.sh status` to check the LaunchAgent or `bash live/login.sh disable` before moving the checkout. The script records the local bundle path in the current user's LaunchAgents directory.
 
+## Cast
+
+Read each row from left to right on the [full desktop](docs/images/blood-moon.jpg). Studio groups characters in playback pairs, so the list follows a different order.
+
+| On screen | Left to right |
+| --- | --- |
+| Back row | Kakuzu, Kisame, Nagato, Orochimaru, Tobi, Zetsu |
+| Front row | Hidan, Itachi, Pain, Konan, Sasori, Deidara |
+
+Nagato has long red hair in the back row. The orange-haired figure at the front is Pain, the Deva Path that Nagato controls through Yahiko’s body. To preview either one, select **Nagato** or **Pain** in **Studio → Cast**, then choose **Play on desktop**. See the [cast and cue table](SPEC.md#cast-and-cue-ids) for all twelve portraits.
+
 ## Gallery
+
+The [six-second preview](docs/images/rainlight.gif) shows Itachi summoning Perfect Susanoo in the rain. Use **Cinematic Events → Itachi · Perfect Susanoo** to replay the scene at desktop resolution.
 
 Rainlight 6.12 adds a new full-body Perfect Susanoo, layers Konan’s paper wings between the two rows of characters and gives Itachi’s crows a shared flight animation. The gallery uses frames rendered at 3840 × 2160. The three crow details are crops at their original pixel size.
 
@@ -60,7 +73,7 @@ Rainlight 6.12 adds a new full-body Perfect Susanoo, layers Konan’s paper wing
 | **Itachi · Transformation** | **Pain · Shinra Tensei** |
 | ![Crows breaking away as Itachi’s cloak dissolves](docs/images/itachi.jpg) | ![A pressure wave radiating from Pain](docs/images/shinra-tensei.jpg) |
 
-To replay the crow scenes, open **Cinematic Events → Following the Crow** or **Itachi · Crows** from the menu bar. For the shoulder landing, choose **Rainlight Studio → Cast → Itachi → Play on desktop**. Choose **Konan → Secret scene** in the same tab for her wings. Perfect Susanoo is available under **Cinematic Events → Itachi · Perfect Susanoo**.
+To replay the crow scenes, open **Cinematic Events → Following the Crow** or **Itachi · Crows** from the menu bar. For the shoulder landing, choose **Rainlight Studio → Cast → Itachi → Play on desktop**. Choose **Konan → Secret scene** in the same tab for her wings.
 
 ## Performance
 
