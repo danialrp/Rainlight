@@ -5,8 +5,8 @@
 <key>CFBundleExecutable</key><string>Rainlight</string>
 <key>CFBundleName</key><string>Rainlight</string>
 <key>CFBundlePackageType</key><string>APPL</string>
-<key>CFBundleVersion</key><string>20</string>
-<key>CFBundleShortVersionString</key><string>6.11</string>
+<key>CFBundleVersion</key><string>21</string>
+<key>CFBundleShortVersionString</key><string>6.12</string>
 <key>NSHighResolutionCapable</key><true/>
 <key>LSUIElement</key><true/>
 <key>NSFocusStatusUsageDescription</key><string>Rainlight lowers the frame rate and slows character motion when you share Focus status. This status stays on this Mac.</string>

@@ -100,7 +100,7 @@ float3 harbour(float2 p,float t,texture2d<float> tex) {
     return sky*(1.-.29*length(p-float2(0,.5)));
 }
 // AKATSUKI_SCENE
-fragment float4 weatherFragment(V in [[stage_in]], constant Params &u [[buffer(0)]],texture2d<float> tex [[texture(0)]],texture2d<float> plate [[texture(1)]],device const float *profile [[buffer(1)]],texture2d<float> behind [[texture(2)]],texture2d<uint,access::read> parts [[texture(3)]],texture2d<float> fillPlate [[texture(4)]],texture2d<float> clean [[texture(5)]],texture2d<float> crow [[texture(6)]],texture2d<float> viper [[texture(7)]],texture2d<float> art [[texture(8)]],texture2d<float> armor [[texture(9)]]) {
+fragment float4 weatherFragment(V in [[stage_in]], constant Params &u [[buffer(0)]],texture2d<float> tex [[texture(0)]],texture2d<float> plate [[texture(1)]],device const float *profile [[buffer(1)]],texture2d<float> behind [[texture(2)]],texture2d<uint,access::read> parts [[texture(3)]],texture2d<float> fillPlate [[texture(4)]],texture2d<float> clean [[texture(5)]],texture2d<float> viper [[texture(7)]],texture2d<float> art [[texture(8)]],texture2d<float> armor [[texture(9)]]) {
     float t=u.scene.x, aspect=u.scene.y, pix=u.scene.z;
     float2 uv=u.viewport.xy+in.uv*u.viewport.zw;
     float2 p=float2((uv.x-.5)*aspect,uv.y);
@@ -160,7 +160,7 @@ fragment float4 weatherFragment(V in [[stage_in]], constant Params &u [[buffer(0
     }
     float2 drift=p*float2(3.4,7.1)+float2(-t*.057,t*.023);
     float veil=clouds(tex,drift-1.4*blast*float2(p.x,p.y-.45));
-    if(u.scene.w>1.5) return float4(akatsuki(uv,u,plate,tex,rain*(1.+1.75*pressure),veil,profile,behind,parts,fillPlate,clean,crow,viper,art,armor),1.);
+    if(u.scene.w>1.5) return float4(akatsuki(uv,u,plate,tex,rain*(1.+1.75*pressure),veil,profile,behind,parts,fillPlate,clean,viper,art,armor),1.);
     float mist=smoothstep(.30,.81,veil)*(.036+.20*smoothstep(.57,1.,p.y));
     float3 tint=float3(.46,.61,.77);
     float a=clamp(mist+rain,0.,.94);

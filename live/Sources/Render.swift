@@ -84,21 +84,28 @@ final class Engine {
             enc.setRenderPipelineState(passes.paper)
             enc.drawPrimitives(type: .triangleStrip, vertexStart: 0, vertexCount: 26, instanceCount: 13)
         }
-        if isCast && (frame.story.x == 1 || frame.story.x == 4 || frame.story.x == 31) {
-            enc.setRenderPipelineState(frame.story.x == 31 ? passes.rocks : passes.flying)
+        let flock = frame.story.x == 1
+        let solo = frame.cue6.x == 83 || (frame.cast.y > 0 && frame.actor.x > 0
+            && frame.cast.x.truncatingRemainder(dividingBy: 24) < 4
+            && frame.story.z <= 0 && Int(frame.look.x) & 1 == 0)
+        if isCast && (flock || solo) {
+            enc.setRenderPipelineState(passes.flock)
+            for pass in 0..<(flock ? 2 : 1) {
+                uniform.look.z = Float(pass)
+                enc.setVertexBytes(&uniform, length: MemoryLayout<Frame>.stride, index: 0)
+                // Two 16 x 4 wings, 16 body sections and the perched cel.
+                enc.drawPrimitives(type: .triangle, vertexStart: 0, vertexCount: 145 * 6,
+                                   instanceCount: flock ? 18 : 1)
+            }
+        }
+        if isCast && (frame.story.x == 4 || frame.story.x == 31) {
+            let rocks = frame.story.x == 31
+            enc.setRenderPipelineState(rocks ? passes.rocks : passes.flying)
             for pass in 0...1 {
                 uniform.look.z = Float(pass)
                 enc.setVertexBytes(&uniform, length: MemoryLayout<Frame>.stride, index: 0)
-                if frame.story.x == 31 {
+                if rocks {
                     enc.drawPrimitives(type: .triangle, vertexStart: 0, vertexCount: 24, instanceCount: 109)
-                    continue
-                }
-                if frame.story.x == 1 {
-                    for start in [0, 12, 24] {
-                        enc.drawPrimitives(
-                            type: .triangleStrip, vertexStart: start, vertexCount: start == 24 ? 6 : 12,
-                            instanceCount: 72)
-                    }
                 } else {
                     enc.drawPrimitives(type: .triangleStrip, vertexStart: 0, vertexCount: 16, instanceCount: 155)
                 }

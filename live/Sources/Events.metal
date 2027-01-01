@@ -24,7 +24,9 @@ float3 reveal(int owner,float3 src,float2 px,float2 uv,constant Params &u,textur
         if(mask<=0.) return src;
         float n=clouds(noise,px*.018+float2(.17*t,0.));
         float wisp=noise2(noise,float2(.104*px.x+.028*px.y,.047*px.y+t*.35));
-        threshold=.18+.51*saturate((px.y-371.)/490.)+.39*(n-.5)+.21*(wisp-.34);
+        // Let the flock break out of the cloak before the face goes.
+        threshold=.36+.48*(1.-saturate((px.y-500.)/329.))+.22*(n-.5)+.1*(wisp-.34);
+        k=smoothstep(.77,2.63,t)*(1.-smoothstep(3.48,5.53,t));
         edge=float3(.19,.014,.021)*softLine(threshold-k,.022);
     }
     if(kind==3) {
@@ -133,61 +135,32 @@ float3 accents(float3 c,float2 p,constant Params &u) {
     }
     return c;
 }
-// A flock of independently banked birds with articulated shoulders, elbows
-// and primaries, and individually folding paper tiles on curved 3D paths.
+// Individually folding paper sheets on curved 3D paths.
 struct Flying { float4 pos [[position]]; float4 tint; };
 vertex Flying flyingVertex(uint k [[vertex_id]],uint i [[instance_id]],constant Params &u [[buffer(0)]]) {
-    bool crow=int(u.story.x)==1;
     float time=u.story.y;
     float f=float(i);
     float a=hash21(float2(f,4.2)),b=hash21(float2(f,8.1)),c=hash21(float2(f,11.));
-    float start=.36+1.52*b+.23*c;
-    float s=smoothstep(start,2.97+.22*c,time)*(1.-smoothstep(3.15,4.01+start,time));
-    float alpha=smoothstep(.002,.098,s)*(1.-smoothstep(.85,1.,s));
-    float2 origin=crow?float2(437.+(a-.5)*(108.+139.*b),406.+366.*b):
-                        float2(1056.+(a-.5)*(78.+101.*b),434.+348.*b);
-    float2 travel=crow?float2((a-.37)*1180.,-326.-487.*c):float2(770.*(a-.5),-255.-680.*c);
-    float2 centre=origin+travel*s+float2(78.*sin(time*2.+a*21.),43.*cos(time*2.+b*31.))*sin(s*3.14159);
-    float depth=mix(1.,.47+1.22*c,s);
+    float alpha,depth;
+    float2 centre;
     float3 local;
     float3 color;
 
-    if(crow) {
-        // Five cross sections per wing and a separate tail/body pair.
-        float side=k<12?-1.:1.;
-        int segment=int((k%12)/2);
-        float v=float(k%2)*2.-1.;
-        float span=float(segment)/5.;
-        float beat=time*(14.+6.*a)+21.*b;
-        float elbow=.82*sin(beat);
-        float wrist=1.06*sin(beat-1.11);
-        float root=min(.48,span),tip=max(0.,span-.48);
-        float x=side*(root*cos(elbow)+tip*cos(wrist));
-        float y=root*sin(elbow)+tip*sin(wrist);
-        float chord=mix(.26,.024,pow(span,1.52));
-        float z=.30*span*span+v*chord;
-        local=float3(x,y,z);
-        if(k>=24) {
-            int j=int((k-24)/2);
-            float wide=j==0?.12:(j==1?.14:.046);
-            local=float3(v*wide,0.,j==0?.64:(j==1?.06:-.36));
-        }
-        float bank=.38*sin(2.*time+a*8.)+(a-.5)*.82;
-        local.xy=turn(local.xy,bank);
-        local.yz=turn(local.yz,-.86);
-        local.xy=turn(local.xy,(a-.42)*1.4);
-        color=mix(float3(.012,.017,.027),float3(.19,.084,.088),.58*span*span*(.6+.4*sin(beat)));
-        local*=16.+20.*c;
-    } else {
-        float u0=float(k/2)/7.-.5;
-        float v=float(k%2)-.5;
-        float folding=sin(time*5.+f*9.);
-        local=float3(u0,v*.67,(u0*u0-.11)*folding*.84);
-        local.yz=turn(local.yz,time*(2.+c*3.)+a*21.);
-        local.xy=turn(local.xy,time*b*4.+c*6.28);
-        color=float3(.86,.87,.98)*(.6+.33*abs(folding)+.10*u0)+float3(.10,.02,.01);
-        local*=15.+24.*c;
-    }
+    float start=.36+1.52*b+.23*c;
+    float s=smoothstep(start,2.97+.22*c,time)*(1.-smoothstep(3.15,4.01+start,time));
+    alpha=smoothstep(.002,.098,s)*(1.-smoothstep(.85,1.,s));
+    float2 origin=float2(1056.+(a-.5)*(78.+101.*b),434.+348.*b);
+    float2 travel=float2(770.*(a-.5),-255.-680.*c);
+    centre=origin+travel*s+float2(78.*sin(time*2.+a*21.),43.*cos(time*2.+b*31.))*sin(s*3.14159);
+    depth=mix(1.,.47+1.22*c,s);
+    float u0=float(k/2)/7.-.5;
+    float v=float(k%2)-.5;
+    float folding=sin(time*5.+f*9.);
+    local=float3(u0,v*.67,(u0*u0-.11)*folding*.84);
+    local.yz=turn(local.yz,time*(2.+c*3.)+a*21.);
+    local.xy=turn(local.xy,time*b*4.+c*6.28);
+    color=float3(.86,.87,.98)*(.6+.33*abs(folding)+.10*u0)+float3(.10,.02,.01);
+    local*=15.+24.*c;
     float2 p=centre+local.xy/(depth+local.z*.002);
     if(u.look.z>.5) {
         p.y=854.+(854.-p.y)*.107;

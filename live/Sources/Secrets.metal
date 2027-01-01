@@ -25,17 +25,6 @@ constant float2 painWing[] = {
     {856.00,439.25},{852.50,448.00},{846.75,454.25},{848.0,471.75},{860.5,477.0},{873.5,485.0},
     {886.0,499.5},{870.0,566.0}
 };
-constant float2 tobiWing[] = {
-    {1191.00,275.25},{1190.75,267.00},{1185.25,261.75},{1178.25,250.50},{1175.25,236.25},
-    {1175.75,228.75},{1170.00,235.50},{1171.75,220.50},{1165.50,223.25},{1171.00,205.75},
-    {1162.25,209.50},{1173.75,196.00},{1164.00,196.00},{1179.50,185.75},{1168.50,181.50},
-    {1188.50,175.25},{1180.75,164.50},{1198.75,166.25},{1198.50,155.00},{1209.75,162.25},
-    {1217.75,148.00},{1221.75,160.50},{1239.00,150.50},{1237.00,162.50},{1254.75,156.25},
-    {1250.25,167.50},{1270.00,168.75},{1263.00,177.25},{1278.00,184.00},{1270.00,191.00},
-    {1280.50,200.50},{1272.75,199.75},{1280.25,216.25},{1275.25,213.75},{1276.75,227.25},
-    {1276.25,243.75},{1273.50,255.75},{1266.00,274.25},{1278.25,279.50},{1299.25,294.75},
-    {1298.75,330.75},{1171.25,333.00},{1166.25,286.50}
-};
 constant float2 sasoriWing[] = {
     {1185.00,651.00},{1183.75,588.25},{1189.00,586.25},{1204.75,579.50},{1231.50,572.25},
     {1233.50,560.00},{1222.50,569.75},{1226.75,548.00},{1214.50,554.75},{1225.00,536.25},
@@ -229,34 +218,53 @@ float3 secretScene(float3 c,float2 p,int who,constant Params &u,texture2d<float>
         scene=boundMasks(c*.68,p,t,sky,art);
     }
     if(id==11){
-        float2 v=float2(abs(p.x-1066.),p.y-537.);
+        float side=p.x<1066. ? -1.:1.;
+        float2 v=float2(abs(p.x-1066.),541.-p.y);
         float open=smoothstep(.16,1.58,t)*(1.-smoothstep(4.14,5.7,t));
-        // Unfold out of the shoulder joint, never dissolve across the figures.
-        v/=max(.025,open);
-        float beat=sin(t*2.72);
-        float2 shoulder=turn(v,-.49*(1.-open)+.17+.051*beat);
-        float2 outer=turn(shoulder-float2(175.,-78.),.17+.09*sin(t*2.72-.76));
-        float4 distal=cel(art,15,outer/1.035+float2(87,304),.63);
-        float4 inner=cel(art,14,shoulder/1.09+float2(19,318),.63);
+        float phase=2.71*t+.17*side;
+        // The primaries follow the shoulder with a short delay.
+        float2 shoulder=turn(v,.39*(1.-open)+.039*sin(phase))/max(.025,open);
+        shoulder.x*=1.14+.033*side;
+        float2 joint=float2(146,174);
+        float2 outer=turn(shoulder-joint,.58*(1.-open)+.061*sin(phase-.83)+.022*side)+joint;
+        float lod=clamp(log2(941.*u.scene.z*1.28/max(.025,open))-.32,0.,3.);
+        float4 distal=cel(art,15,float2(outer.x-70.,545.-outer.y),lod);
+        float4 inner=cel(art,14,float2(shoulder.x+11.,343.-shoulder.y),lod);
         float4 paper=inner+distal*(1.-inner.a);
-        paper.rgb*=float3(.91,.95,1.)*(.89+.09*sin(t*2.72-.009*v.x));
-        bool back=who==1 || who==2 || who==5 || who==6 || who==8 || who==10;
-        // Wings cross the rear coats, slip behind the heads at the inked
-        // upper collar edge and always sit behind the front row.
-        float vis=(who<0 || back) ? 1.:0.;
-        if(back && paper.a>0.) {
-            float2 offset=who==2 ? float2(731.,263.):who==8 ? float2(1011.,284.):
-                          who==6 ? float2(1223.,271.):who==5 ? float2(1430.,295.):float2(490.,188.);
-            float x=p.x-offset.x;
-            float seam=offset.y+.00287*x*x;
-            vis=smoothstep(-.56,.56,p.y-seam);
+        float light=smoothstep(60.,460.,v.y+.27*v.x);
+        paper.rgb*=mix(float3(.68,.70,.84),float3(1.,.98,1.),light)*(.95+.05*sin(phase-.009*v.x));
+        // A few loose pages separate from the outer folds. Project a
+        // hinged sheet on each side of its crease as it turns in the air.
+        if(v.x>80. && v.x<496. && v.y>50. && v.y<533. && open>.46) {
+            for(int j=0;j<9;j++) {
+                float seed=float(j)+side*13.;
+                float r=hash21(float2(seed,4.2));
+                float cycle=fract(.39*t+seed*.618);
+                float h=.49+.43*sin(seed*8.7);
+                float2 origin=float2(118.+167.*h,93.+285.*h);
+                float2 center=origin+float2(113.+92.*r,107.+73.*r)*cycle;
+                center.y+=23.*sin(4.*cycle+seed);
+                float2 delta=v-center;
+                if(any(abs(delta)>34.)) continue;
+                float2 sheet=turn(delta,.66*cos(seed+4.1*t)-.72);
+                float roll=cos(5.6*t+seed*3.);
+                float width=(13.+13.*r)*smoothstep(.46,1.,open)*sin(3.14159*cycle);
+                float height=width*(.14+.34*abs(roll));
+                sheet.y-=.16*abs(sheet.x)*roll;
+                float dist=max(abs(sheet.x)-width,abs(sheet.y)-height);
+                float opacity=1.-smoothstep(-.51,.51,dist);
+                float3 white=mix(float3(.52,.59,.76),float3(1.,.93,.94),.5+.4*roll+.1*sign(sheet.x));
+                float3 page=mix(white,float3(.12,.09,.19),smoothstep(-1.8,-.54,dist));
+                paper=mix(paper,float4(page,1.),opacity);
+            }
         }
+        bool back=who==1 || who==2 || who==5 || who==6 || who==8 || who==10;
+        // The entire back row sits behind the paper, including the faces.
+        float vis=(who<0 || back) ? 1.:0.;
         if(paper.a>.001) {
             float aa=clamp(.55*941.*u.scene.z,.32,1.6);
             if(p.x>678. && p.x<895. && p.y>280. && p.y<531. && (p.x>760. || p.y<447.) && (int(u.look.x)&16)==0)
                 vis=wingCoverage(p,painWing,sizeof(painWing)/sizeof(float2),aa);
-            if(p.x>1160. && p.x<1290. && p.y>140. && p.y<275. && (int(u.look.x)&64)==0)
-                vis=wingCoverage(p,tobiWing,sizeof(tobiWing)/sizeof(float2),aa);
             if(p.x>1189. && p.x<1290. && p.y>433. && p.y<577. && (int(u.look.x)&128)==0)
                 vis=wingCoverage(p,sasoriWing,sizeof(sasoriWing)/sizeof(float2),aa);
         }

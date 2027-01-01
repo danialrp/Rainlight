@@ -3,7 +3,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 src=${1:-Sources}
 app=${2:-Rainlight.app}
-dest=${3:-../scratch/live/v611/bench}
+dest=${3:-../scratch/live/v612/bench}
 mkdir -p "$dest"
 mkdir -p "$dest/Bench.app"
 cp -R "$app/." "$dest/Bench.app/"
@@ -21,6 +21,6 @@ if [[ -f "$src/Playback.swift" ]]; then
     if args.contains("--resources") {try engine.checkResources();exit(0)}
 ' "$dest/main.swift"
 fi
-xcrun swiftc -swift-version 5 -O -j 5 -module-cache-path ../scratch/live/v611/Modules "${units[@]}" "$dest/main.swift" Tools/Bench.swift Tools/Memory.swift -o "$dest/Bench.app/Contents/MacOS/Rainlight"
+xcrun swiftc -swift-version 5 -O -j 5 -module-cache-path ../scratch/live/v612/Modules "${units[@]}" "$dest/main.swift" Tools/Bench.swift Tools/Memory.swift -o "$dest/Bench.app/Contents/MacOS/Rainlight"
 codesign --force --sign - "$dest/Bench.app"
 "$dest/Bench.app/Contents/MacOS/Rainlight" "${4:---bench}"

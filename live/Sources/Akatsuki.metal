@@ -24,7 +24,7 @@ float ringRain(float2 uv,float t,float seed) {
 }
 // CHARACTERS
 float3 akatsuki(float2 screen,constant Params &u,texture2d<float> plate,
-                texture2d<float> tex,float rain,float veil,device const float *profile,texture2d<float> behind,texture2d<uint,access::read> parts,texture2d<float> fillPlate,texture2d<float> clean,texture2d<float> crow,texture2d<float> viper,texture2d<float> art,texture2d<float> armor) {
+                texture2d<float> tex,float rain,float veil,device const float *profile,texture2d<float> behind,texture2d<uint,access::read> parts,texture2d<float> fillPlate,texture2d<float> clean,texture2d<float> viper,texture2d<float> art,texture2d<float> armor) {
     constexpr sampler photo(coord::normalized,address::clamp_to_edge,filter::linear);
     float t=u.scene.x;
     float2 q=imageUV(screen,u.scene.y);
@@ -142,7 +142,15 @@ float3 akatsuki(float2 screen,constant Params &u,texture2d<float> plate,
     c=features(c,px,who,u,tex,profile,viper,art,armor);
     if(!ordinaryFrame) c=together(c,px,who,u,art);
     if(secretFrame) c=secretScene(c,px,who,u,tex,profile,viper,art,parts);
-    c=itachiCrow(c,px,u,crow);
+    if(u.story.x==1. && px.x<762. && px.y>246. && px.y<854.) {
+        float age=u.story.y;
+        float flight=smoothstep(.85,2.6,age)*(1.-smoothstep(3.52,5.2,age));
+        float2 w=px-float2(433.,571.);
+        float density=clouds(tex,w*float2(.013,.008)+float2(.0,age*1.35));
+        float smoke=halo(w,float2(0.),float2(163.,215.))*insideBox(px,float2(123,246),float2(762,854),91.);
+        float clearFace=smoothstep(54.,108.,length(px-heads[0]))+smoothstep(2.07,2.64,age)*(1.-smoothstep(3.54,4.22,age));
+        c+=float3(.68,.062,.041)*flight*smoke*smoothstep(.21,.78,density)*saturate(clearFace);
+    }
     c=signedCity(c,px,u);
     if(armorFrame && u.story.x==93.) {
         float age=u.story.y;

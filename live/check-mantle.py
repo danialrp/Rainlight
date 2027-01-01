@@ -35,9 +35,13 @@ for t in (0,2.68,3.05,3.48,5.99,6):
     if t==0 or t>=5.99:
         assert a==b,t
         continue
-    both=[red(a,b,*box) for box in ((258,123,481,318),(1355,106,1462,288),
-           (693,783,815,832),(1032,786,1155,828),(938,287,1110,418),(722,873,1127,925))]
-    sword=amber(a,428,46,653,246)
+    both=[red(a,b,*box) for box in ((555,155,720,307),(1450,167,1593,315),
+           (683,788,802,836),(1276,788,1397,823),(1192,380,1323,524),(760,873,1290,925))]
+    sword=amber(a,525,95,794,363)
+    # Sample the core at eight points from the tip to the guard.
+    for step in range(8):
+        x,y=543+34*step,115+32*step
+        assert amber(a,x-6,y-6,x+7,y+7)>35,(t,x,y)
     cuff=patch(a,561,749,614,816)
     print(t,'wings, boots, shield, water',both,'sword',sword,flush=True)
     assert min(both)>1020 and sword>850,(t,both,sword)

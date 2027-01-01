@@ -73,27 +73,47 @@ const leaf=path('M36 196 Q193 61 383 164 Q306 162 256 207 L258 184 L195 226 L188
 +edge('M83 166 Q238 87 365 157','#b2bc83',3)
 const masked=robe.replaceAll("#621d32","#54253a")+path("M163 67 Q187 43 230 60 L237 101 L217 126 L184 117Z","#ab988e")+edge("M170 85 L187 87 M208 89 L226 79 M180 101 L218 107",ink,8)
 const hooded=robe.replaceAll("#621d32","#712332")+path("M151 97 L129 64 L162 23 L204 12 L246 35 L258 89 L229 73 L207 55 L170 69Z","#682236",ink,8)+edge("M168 104 L222 115",ink,7)
-// Folded paper fans, drawn from the trailing edge towards the leading edge.
-// Each strip overlaps its neighbours. The outer sheets rotate separately.
-function fan(tip){
- let result=''
- for(let j=0;j<5;j++){
-  for(let i=0;i<12;i++){
-    const a=i*.71+j*5
-    const x=tip?76+j*43+i*2:35+j*45+i*2
-    const y=tip?333-10*i-22*j-.86*i*j+5*Math.sin(a):339-i*8-j*11-i*j*2.28+4*Math.cos(a)
-    const rot=tip?15-i*3-j*5+5*Math.sin(a):16-3*i-5*j+6*Math.cos(a)
-    const w=(tip?80:83)+14*Math.cos(a)+i*.8
-    const h=tip?24+6*Math.sin(a):21+6*Math.sin(a)
-    let face=i<3?'#797c9b':i<7?'#aeb2c8':i<10?'#cfced9':'#f4e3de'
-    const sheet=path('M0 0 Q47 -7 96 -14 L110 22 Q59 20 6 41Z',face,'#575973',1.4)
-     +fill('M5 3 L97 -11 L26 15 L106 21 L9 38Z',i<3?'#888da7':i<7?'#bbbdd3':'#e8e6ed')
-     +edge('M10 2 Q53 -2 96 -14',i>8?'#fff3db':'#d9dbe6',1.9)
-     +edge('M50 6 L99 14','#9797b4',1)
-    result+=g('translate('+x+' '+y+') rotate('+rot+') scale('+w/125+' '+h/43+')',sheet)
-  }
+// Folded sheets in shoulder space, y up. The two groups share an elbow
+// at (146, 174). The free corners show the dark underside of the paper.
+function fan(tip) {
+ const colors=['#535476','#72799c','#8e9abb','#b0bdd7','#d4dbea','#e2e5ef','#fff5eb']
+ function sheet(x,y,u,v,width,tone,j) {
+  const angle=Math.atan2(v-y,u-x)*180/Math.PI
+  const len=Math.hypot(u-x,v-y)
+  const skew=16+14*Math.sin(j*4.7), fold=26+12*Math.cos(1.36*j)
+  const bright=colors[tone+1],shade=colors[tone-1]
+  const silhouette='M0 -9 L49 -16 L'+(100-skew)+' -20 L100 13 L48 19 L0 12Z'
+  return g('translate('+x+' '+y+') rotate('+angle+') scale('+len/100+' '+width/38+')',
+   path(silhouette,colors[tone],'#24223f',1.25)
+   +fill('M1 -8 L49 -17 L'+(99-skew)+' -19 L'+fold+' 2 L45 18 L1 11Z',shade)
+   +fill('M'+fold+' 2 L99 13 L48 18 L5 12Z',bright)
+   +fill('M1 -8 L'+fold+' 2 L47 18 L4 11Z',colors[Math.max(0,tone-2)])
+   +edge('M'+fold+' 2 L'+(99-skew)+' -19',colors[tone],.74)
+   +edge('M47 18 L100 13 L'+(100-skew)+' -20',j%3?'#fff2ef':'#ffb2af',1.13)
+   +(j%3?'':path('M100 13 L87 14 L94 4Z',shade,'#585873',.6)))
  }
- return result
+ const primaries=[
+  [155,160,342,237,43],[172,184,404,287,45],[169,194,385,311,49],
+  [175,208,394,355,44],[174,215,377,368,48],[171,225,368,409,40],
+  [160,235,338,438,45],[153,238,309,478,42],[150,234,262,478,41],
+  [137,206,222,422,36],[126,191,176,362,33],[108,171,142,327,32]]
+ const secondaries=[
+  [31,-6,185,28,38],[40,9,203,57,39],[51,33,257,87,41],
+  [72,56,266,126,52],[79,74,316,159,47],[83,98,346,203,47],
+  [91,118,306,224,55],[106,141,281,263,51],[90,131,231,286,46],
+  [66,108,185,275,40],[47,101,132,241,41],[31,64,91,186,37]]
+ const rays=tip?primaries:secondaries
+ let result=''
+ for (let row=0;row<3;row++) {
+  rays.forEach(([x,y,u,v,w],i)=>{
+   const phase=i*2.37+row*1.73
+   const span=[1,.69,.41][row]+.052*Math.sin(phase)
+   const dx=row*7*Math.cos(phase),dy=row*6*Math.sin(phase)
+   const tone=Math.max(1,Math.min(5,Math.round((tip?4:2.7)+.98*Math.sin(phase)+.095*i-row*.45)))
+   result+=sheet(x+dx,y+dy,x+(u-x)*span-dy,y+(v-y)*span+dx,w*(1-row*.12),tone,i+row)
+  })
+ }
+ return g(tip?'translate(-70 545) scale(1 -1)':'translate(11 343) scale(1 -1)',result)
 }
 const list=[broken,red,yellow,blue,'','',robe,sleeve,bird,wing,shark,leaf,masked,hooded,fan(false),fan(true)]
 const svg='<svg xmlns="http://www.w3.org/2000/svg" width="2048" height="2048" viewBox="0 0 1600 1600" stroke-linecap="round" stroke-linejoin="round">'+list.map((v,i)=>g('translate('+400*(i%4)+' '+400*Math.floor(i/4)+')',v)).join('')+'</svg>'

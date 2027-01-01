@@ -1,4 +1,4 @@
-// Six transparent animation cels, each in the same 720 x 560 stage.
+// Four joint cels above the full-height apparition.
 // Their joints, the blade, the fire field and light are animated in Mantle.metal.
 const fs=require('fs')
 const {Resvg}=require('@resvg/resvg-js')
@@ -117,50 +117,6 @@ const shield=path('M441 503 Q402 445 432 377 Q425 338 481 293 Q507 262 494 222 Q
  +edge('M445 361 Q449 345 468 324 M529 275 Q546 236 569 236 M620 258 Q649 232 680 241 M661 315 Q694 347 665 396',pale,1.25)
  +path('M458 329 Q432 346 455 286 Q460 311 474 296 Q461 318 458 329Z',red)
  +path('M621 200 Q621 176 650 156 Q636 176 639 186Z',plate)
-// The trailing leg, cuisses and tucked cloth are drawn behind the waist plates.
-// All the weight sits on the near boot. The second boot is turned out in profile.
-const shin=path('M176 142 L310 168 L274 296 L242 390 L234 454 L178 466 L143 415 L160 299 L143 256Z',sh)
- +path('M153 302 Q189 274 274 295 L245 370 L225 439 L177 449 L151 410Z',plate)
- +fill('M183 308 L207 318 L231 306 L202 431 L181 432Z','#771524')
- +edge('M159 329 L201 351 L260 325 M157 354 L196 378 L251 351 M156 384 L191 405 L237 387',line,2.4)
- +path('M128 230 L176 202 L268 228 L285 264 L221 329 L163 311 L140 276Z',plate)
- +path('M138 235 L191 230 L243 260 L215 314 L162 301Z',sh)
- +edge('M142 243 L187 250 L233 265 L201 297 L165 286 M249 267 L276 252',line,2.1)
- +pin(259,252,7)+pin(166,261,6)
- +path('M153 407 Q177 445 234 415 L234 454 L245 489 L222 508 L167 509 L94 528 L26 518 L28 496 L76 468 L115 455Z',sh)
- +path('M149 404 L185 438 L232 421 L230 445 L180 465 L120 446Z',plate)
- +path('M118 442 L182 461 L163 494 L80 512 L32 497 L85 469Z',plate)
- +edge('M46 487 L97 497 L123 475 L95 462 M33 510 L97 520 L172 499 L222 498 L234 487 M144 460 L129 484',pale,2)
-const legs=path('M201 25 L535 19 Q570 157 681 272 L552 229 L581 310 L341 223 L211 317 L220 228 L45 279 Q176 126 201 25Z',sh)
- +fill('M248 85 L327 210 L171 296 L212 220 L90 252Z','#600921')
- +edge('M180 167 Q154 208 92 242 M300 176 L206 256 M527 132 L631 242 M481 180 L529 241','#e85330',2)
- +group('translate(750 -10) scale(-.94 1.01)',shin)
- +group('translate(79 0) scale(.82 1) rotate(-2 238 272)',shin)
- +path('M203 44 L479 24 L577 198 L484 257 L404 205 L369 144 L321 213 L272 240 L144 186Z',sh)
- +rep(4,i=>group('translate('+(-19*i)+' '+(i*42)+') rotate('+(2*i)+' 260 130)',
-    path('M201 4 L349 29 L341 108 L174 59Z',plate)
-    +edge('M181 48 L340 94 M193 24 L325 55','#ff8756',2)+pin(212,41,5)+pin(306,67,5)))
- +rep(4,i=>group('translate('+(i*18)+' '+(i*41)+') rotate('+(-i*2)+' 498 130)',
-    path('M412 31 L536 2 L573 61 L439 119Z',plate)
-    +edge('M441 95 L558 48 M430 65 L551 24',line,2)+pin(456,74,5)+pin(529,44,5)))
- +path('M305 21 L433 19 L456 130 L416 214 L347 206 L315 141Z',sh)
- +rep(4,i=>group('translate(0 '+i*37+')',path('M313 20 L375 32 L436 21 L452 62 L379 89 L305 60Z',plate)+edge('M315 52 L379 78 L443 53',line,1.8)))
- +path('M190 9 Q364 54 545 6 L553 55 L384 85 L181 54Z',sh)
- +edge('M189 42 Q369 96 551 31',pale,2.1)
- +path('M341 48 L381 27 L415 48 L376 94Z',plate)+pin(378,53,12)
-// Layered, tapered flight feathers. Rotate the wing at its root behind the pauldron.
-const wing=rep(10,j=>{
- const i=9-j, x=693-15*i-2.25*i*i,y=22+53*i
- const mid=296-11*i, level=87+33*i
- return path('M28 175 Q'+mid+' '+level+' '+x+' '+y+' Q'+(x-102)+' '+(y+68)+' '+(mid+40)+' '+(level+79)+' L'+(mid+73)+' '+(level+86)+' Q'+(mid-17)+' '+(level+95)+' 51 291Z',j%2?sh:plate,line,1.72)
- +fill('M50 220 Q'+mid+' '+level+' '+(x-10)+' '+(y+6)+' Q'+(x-160)+' '+(y+52)+' '+mid+' '+(level+67)+'Z','#851421')
- +edge('M106 220 Q'+mid+' '+(level+54)+' '+(x-11)+' '+(y+7),j%2?'#ff8244':'#e4533c',1.5)
-})
- +path('M16 188 Q106 83 285 38 L498 31 L441 64 L519 55 L305 149 L330 159 L162 267 L34 364Z',plate,line,2.4)
- +path('M32 187 L272 66 L422 51 L237 142 L106 253Z',sh)
- +edge('M49 191 L258 93 L379 63 M56 210 L261 113 L287 95 M39 282 L259 160 L230 152',line,2)
- +rep(5,i=>group('rotate('+i*14+' 118 197)',path('M63 195 Q158 127 324 114 L284 143 L303 145 L106 218Z',plate)+edge('M106 205 L295 127','#ff6334',2)))
- +path('M17 188 L149 130 L181 161 L166 247 L51 332Z',sh)+pin(126,195,32)+pin(126,195,15)
 // Cloth previously occluded by Pain. Reuse unoccupied space to the right
 // of the wrist cel, with enough separation for the mip chain.
 const sleeve=group('translate(0 -544)',
@@ -176,6 +132,8 @@ const sleeve=group('translate(0 -544)',
  +edge('M573 596 Q587 590 601 606 M607 616 L614 629','#ffe3d3',1.15)
  +edge('M363 855 Q422 755 537 719 M540 716 L569 701','#333140',1.1)
  +edge('M594 605 Q575 604 567 618 M598 609 Q614 646 604 670','#512036',1.65))
-const layers=[body,head,arm+sleeve,group('translate(8 -18) scale(.95 .97)',shield),legs,wing]
-const svg='<svg xmlns="http://www.w3.org/2000/svg" width="3600" height="4200" viewBox="0 0 1440 1680" stroke-linejoin="round" stroke-linecap="round"><defs>'+defs+'</defs>'+layers.map((l,i)=>group('translate('+720*(i%2)+' '+560*Math.floor(i/2)+')',l)).join('')+'</svg>'
+const layers=[body,head,arm+sleeve,group('translate(8 -18) scale(.95 .97)',shield)]
+const guardian=fs.readFileSync(__dirname+'/Guardian.png').toString('base64')
+const full='<image x="384" y="1200" width="668.8" height="376.4" xlink:href="data:image/png;base64,'+guardian+'"/>'
+const svg='<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="3600" height="4200" viewBox="0 0 1440 1680" stroke-linejoin="round" stroke-linecap="round"><defs>'+defs+'</defs>'+layers.map((l,i)=>group('translate('+720*(i%2)+' '+560*Math.floor(i/2)+')',l)).join('')+full+'</svg>'
 fs.writeFileSync('live/Assets/Mantle.png',new Resvg(svg).render().asPng())

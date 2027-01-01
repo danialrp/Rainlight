@@ -1,10 +1,10 @@
-# Rainlight
+# Rainlight 6.12
 
 **An animated Akatsuki desktop for macOS, rendered live with Swift and Metal.** Twelve characters stand above a rain-soaked city under a red moon. The artwork keeps its Blood Moon palette throughout the day. Rain, fog, the water and character reactions animate independently.
 
-[Build and run](#build-and-run) · [Find the controls](#find-the-controls) · [Gallery](#gallery) · [Performance](#performance) · [Development](#development)
+[Build and run](#build-and-run) · [Find the controls](#find-the-controls) · [Gallery](#gallery) · [Performance](#performance) · [Development](#development) · [Technical specification](SPEC.md)
 
-![Blood Moon desktop, with all twelve characters reflected in the rain](docs/images/blood-moon.jpg)
+![All twelve characters above the city wall and a rain-swept rooftop](docs/images/blood-moon.jpg)
 
 ## Build and run
 
@@ -46,13 +46,17 @@ Run `bash live/login.sh enable` after building. Use `bash live/login.sh status` 
 
 ## Gallery
 
-These are frames from the actual renderer. Click a frame to inspect it at full size.
+Rainlight 6.12 adds a new full-body Perfect Susanoo, layers Konan’s paper wings between the two rows of characters and gives Itachi’s crows a shared flight animation. The gallery uses frames rendered at 3840 × 2160. The three crow details are crops at their original pixel size.
 
-| Konan · Paper wings | Pain · Shinra Tensei |
+| Itachi · Perfect Susanoo | Konan · Paper wings |
 | --- | --- |
-| ![Paper wings unfolding behind Konan](docs/images/konan.jpg) | ![A pressure wave and the Rinnegan](docs/images/shinra-tensei.jpg) |
-| **Itachi · Crows** | **Itachi · Perfect Susanoo** |
-| ![Crows crossing the skyline](docs/images/crows.jpg) | ![A winged Susanoo above the city](docs/images/susanoo.jpg) |
+| ![Itachi in front of the full winged guardian with sword and shield](docs/images/susanoo.jpg) | ![Konan’s wings passing in front of the back row and behind Pain](docs/images/konan.jpg) |
+| **Following the Crow** | **Itachi · Crows** |
+| ![A single crow in flight across the red moon](docs/images/crow-flight.jpg) | ![The flock emerging above the rooftop](docs/images/crows.jpg) |
+| **Itachi · Transformation** | **Pain · Shinra Tensei** |
+| ![Crows breaking away as Itachi’s cloak dissolves](docs/images/itachi.jpg) | ![A pressure wave radiating from Pain](docs/images/shinra-tensei.jpg) |
+
+To replay the crow scenes, open **Cinematic Events → Following the Crow** or **Itachi · Crows** from the menu bar. For the shoulder landing, choose **Rainlight Studio → Cast → Itachi → Play on desktop**. Choose **Konan → Secret scene** in the same tab for her wings. Perfect Susanoo is available under **Cinematic Events → Itachi · Perfect Susanoo**.
 
 ## Performance
 
@@ -82,7 +86,7 @@ bash live/Tools/check-release.sh live/Rainlight.app scratch/checks
 bash live/Tools/gallery.sh
 ```
 
-To render the optional full review reel, run `python3 live/export-review.py`. It writes to `live/preview/v611/`. To regenerate vector artwork, run `npm ci` and then `node live/Tools/Corvid.cjs` or the corresponding Art, Mantle or Serpent script. Node is only needed for this artwork step.
+To render the optional full review reel, run `python3 live/export-review.py`. It writes to `live/preview/v612/`. To rebuild the artwork textures, run `npm ci` and then `node live/Tools/Corvid.cjs` or the corresponding Art, Mantle or Serpent script. Node is only needed for this artwork step.
 
 ## Credits
 

@@ -22,7 +22,7 @@ private enum ScenePass: Int32 {
 
 struct Pipelines {
     private let flat, general, ordinary, cinematic, secret, armor: MTLRenderPipelineState
-    let paper, flying, rocks: MTLRenderPipelineState
+    let paper, flying, flock, rocks: MTLRenderPipelineState
 
     func scene(_ f: Frame, mesh: Bool) -> MTLRenderPipelineState {
         guard mesh else { return flat }
@@ -66,6 +66,7 @@ struct Pipelines {
         armor = try pipeline("reliefVertex", "weatherFragment", .armor)
         paper = try pipeline("paperVertex", "paperFragment")
         flying = try pipeline("flyingVertex", "flyingFragment")
+        flock = try pipeline("flockVertex", "flockFragment")
         rocks = try pipeline("rockVertex", "flyingFragment")
     }
 }

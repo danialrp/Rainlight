@@ -3,9 +3,9 @@ from pathlib import Path
 import subprocess as sp,sys,json
 d=Path(__file__).resolve().parent
 exe=(Path(sys.argv[1]).resolve() if len(sys.argv)>1 else d/'Rainlight.app')/'Contents/MacOS/Rainlight'
-out=d/'preview'/'v611'
+out=d/'preview'/'v612'
 out.mkdir(parents=True,exist_ok=True)
-temp=d.parent/'scratch/live/v611/reel'
+temp=d.parent/'scratch/live/v612/reel'
 temp.mkdir(parents=True,exist_ok=True)
 newest=max([exe.stat().st_mtime]+[p.stat().st_mtime for p in (exe.parents[1]/"Resources").iterdir()])
 clips=[*range(10,22),*range(100,112),*range(1,6),*range(30,38),80,81,83,6,7,*range(84,88),89,91,92,8,93]
