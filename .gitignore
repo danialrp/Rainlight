@@ -1,0 +1,16 @@
+.DS_Store
+*.app/
+*.dSYM/
+.swiftpm/
+.build/
+scratch/
+node_modules/
+__pycache__/
+*.pyc
+live/preview/
+live/versions/
+*.log
+*.raw
+.env*
+*.local
+*.xcuserstate
