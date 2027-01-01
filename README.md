@@ -4,7 +4,11 @@
 
 [Build and run](#build-and-run) · [Find the controls](#find-the-controls) · [Gallery](#gallery) · [Performance](#performance) · [Development](#development) · [Technical specification](SPEC.md)
 
-![All twelve characters above the city wall and a rain-swept rooftop](docs/images/blood-moon.jpg)
+<p align="center">
+  <img src="docs/images/rainlight.gif" width="640" height="360" alt="Rain falls over the Akatsuki as Itachi summons Perfect Susanoo beneath the red moon. Firelight ripples across the water.">
+  <br>
+  <a href="docs/images/blood-moon.jpg">View the Blood Moon scene in 4K</a>
+</p>
 
 ## Build and run
 
